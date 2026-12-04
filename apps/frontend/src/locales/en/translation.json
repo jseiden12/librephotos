@@ -3863,6 +3863,18 @@
     },
     "failed": "LibrePhotos could not be closed. Try again in a moment."
   },
+  "showinfolder": {
+    "windows": "Show in File Explorer",
+    "macos": "Show in Finder",
+    "failedtitle": "The folder was not opened",
+    "failed": "Something went wrong. Try again.",
+    "drivenotconnected": "The drive with this photo is not connected. Plug it in and try again.",
+    "filemissing": "The file of this photo is not where it was. If you moved it, scan your photos. LibrePhotos then finds it again.",
+    "notinlibrary": "The file of this photo is in a folder that no longer belongs to your library.",
+    "toomany": "You opened many folders in a short time. Wait a minute and try again.",
+    "latertitle": "The folder opens in a moment",
+    "later": "The drive with this photo is slow to answer. If nothing opens, check that the drive is plugged in."
+  },
   "backendStatus": {
     "closed": {
       "title": "LibrePhotos is closed",

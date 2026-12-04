@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 
@@ -10,6 +10,7 @@ class DesktopApp:
     quit: Callable[[], None]
     is_closing: Callable[[], bool]
     opens_with: Callable[[], str]
+    show_files: Callable[[Sequence[str]], None]
 
 
 @dataclass

@@ -69,3 +69,28 @@ While the program closes, `/api/healthz` answers `{"status": "ok", "closing": tr
 answers 503 `closing`. So the open page waits for the next LibrePhotos instead of going back to the one that ends, and
 a second start waits for the data folder instead of opening a page that is about to disappear. Model:
 `verification/platform/QuitFromPage.tla`.
+
+## Show in Finder / Show in File Explorer
+
+<Since version="1.8.0" /> `POST /api/photos/<id>/show-in-folder/` opens the file manager of the computer LibrePhotos runs
+on. It takes a photo, never a path, and follows the rules above, with one difference: any signed-in user may call it,
+for the photos they own. `GET /api/desktop-app/` is therefore for every signed-in user, and its `platform` decides the
+label in the web app. Both say no on a demo site (`DEMO_SITE`). The file must be inside a library folder of the photo's
+owner, otherwise the answer is 409 `not_in_library`.
+
+`api/photos/show_in_folder.py` picks the files: the main file, then the photo's other files in the same folder, without
+sidecars. It looks at the drive and calls the file manager in a thread of its own, because a sleeping or unplugged
+drive can take a long time to answer. After `ANSWER_SECONDS` the request answers 202 and the folder opens when the
+drive does; at most `AT_ONCE` requests wait like that, and a folder that would open later than `LATEST_SECONDS` after
+the click does not open any more.
+
+`librephotos/file_manager.py` is the only place that talks to the system:
+
+- Windows: `SHOpenFolderAndSelectItems`, not `explorer /select,`, which takes one file only and has its own rules for
+  commas and quotes in names. Windows does not let a program in the background put a window in front, so the module first
+  sends an empty `SendInput`, after which `AllowSetForegroundWindow` is granted to Explorer. Now and then Explorer opens the new window and answers with
+  an error instead of selecting the file; the module then asks again, and Explorer selects it in the open window.
+- macOS: `NSWorkspace.activateFileViewerSelectingURLs` on the main thread, where the run loop of the menu bar icon
+  is. macOS asks no permission question for it.
+
+No model in `verification/`: nothing is saved, and no request depends on another one.

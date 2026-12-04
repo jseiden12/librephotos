@@ -220,3 +220,8 @@ class BrowserErrorReportRateThrottle(UserRateThrottle):
 
     scope = "browser_error_report"
     rate = "10/minute"
+
+
+class ShowInFolderRateThrottle(UserRateThrottle):
+    scope = "show_in_folder"
+    rate = "12/minute"

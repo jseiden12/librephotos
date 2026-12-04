@@ -1757,7 +1757,7 @@ def autostart(launch: Launch | None) -> Autostart | None:
 
 def offer_desktop_app(startup: Startup) -> None:
     from api.runtime import desktop_app
-    from librephotos import ways_to_open
+    from librephotos import file_manager, ways_to_open
 
     desktop_app.register(
         desktop_app.DesktopApp(
@@ -1766,6 +1766,9 @@ def offer_desktop_app(startup: Startup) -> None:
             is_closing=lambda: startup.closing,
             opens_with=lambda: ways_to_open.best(
                 program_folder() if standalone_executable() is not None else None
+            ),
+            show_files=lambda paths: file_manager.show_files(
+                paths, startup.main_thread
             ),
         )
     )

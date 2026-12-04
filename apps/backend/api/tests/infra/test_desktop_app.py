@@ -70,6 +70,7 @@ class DesktopAppApiTest(DeclaredResponseTestCase):
                 quit=self.quit,
                 is_closing=lambda: self.closing,
                 opens_with=lambda: ways_to_open.DESKTOP_ICON,
+                show_files=MagicMock(),
             )
         )
 
@@ -144,7 +145,6 @@ class DesktopAppApiTest(DeclaredResponseTestCase):
     def test_only_an_admin_and_only_with_a_bearer_token(self):
         member = create_test_user(password="correct horse")
         self.assertEqual(self.ask_to_quit(self.signed_in(member)).status_code, 403)
-        self.assertEqual(self.signed_in(member).get(INFO_URL).status_code, 403)
         with_cookie = self.signed_in(self.admin)
         with_cookie.credentials()
         self.assertIn("jwt", with_cookie.cookies)
@@ -190,5 +190,8 @@ class ClosingInstanceTest(TestCase):
         assert app is not None
         self.assertEqual(app.opens_with(), ways_to_open.SAME_WAY)
         self.assertFalse(desktop_app.is_closing())
+        with patch("librephotos.file_manager.show_files") as show_files:
+            app.show_files(["/photos/1.jpg"])
+        show_files.assert_called_once_with(["/photos/1.jpg"], None)
         app.quit()
         self.assertTrue(desktop_app.is_closing())

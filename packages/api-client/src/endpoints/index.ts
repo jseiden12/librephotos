@@ -2366,6 +2366,11 @@ export async function quitDesktopApp(client: ApiClient, force: boolean): Promise
   return parseResponse(S.DesktopApp, res, "quit desktop app");
 }
 
+export async function showInFolder(client: ApiClient, photoId: string): Promise<S.ShownInFolder> {
+  const res = await client.post<unknown>(`/photos/${photoId}/show-in-folder/`);
+  return parseResponse(S.ShownInFolder, res, "show in folder");
+}
+
 /** Disk space where the server keeps its data (bytes). */
 export async function fetchStorageStats(client: ApiClient): Promise<S.StorageStats> {
   const res = await client.get<unknown>("/storagestats/");
